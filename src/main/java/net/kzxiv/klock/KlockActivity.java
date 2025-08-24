@@ -30,6 +30,7 @@ public class KlockActivity extends Activity implements View.OnLongClickListener
 	protected void onResume()
 	{
 		super.onResume();
+		m_view.reloadPreferences();
 		m_view.startAnimation();
 	}
 
