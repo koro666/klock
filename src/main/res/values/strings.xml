@@ -19,19 +19,27 @@
 
 	<string name="appearance">Appearance</string>
 	<string name="color">Color</string>
+	<string name="color_summary">Color of the digits, in #RRGGBB format</string>
 
 	<string name="format">Format</string>
 	<string name="military">24-Hour</string>
+	<string name="military_summary">Toggle between 12-hour and 24-hour format</string>
 	<string name="seconds">Seconds</string>
+	<string name="seconds_summary">Show or hide seconds</string>
 
 	<string name="animation">Animation</string>
 	<string name="blink">Blink</string>
+	<string name="blink_summary">Enable blinking of separators</string>
 	<string name="blink_time">Blink Time</string>
+	<string name="blink_time_summary">Amount of time between blink states, in milliseconds</string>
 
 	<string name="advanced">Advanced</string>
 	<string name="halign">Horizontal Alignment</string>
+	<string name="halign_summary">Horizontal alignment of the text</string>
 	<string name="valign">Vertical Alignment</string>
+	<string name="valign_summary">Vertical alignment of the text</string>
 	<string name="scale">Text Scale</string>
+	<string name="scale_summary">Scale percentage of the text</string>
 
 	<string name="align_left">Left</string>
 	<string name="align_right">Right</string>
