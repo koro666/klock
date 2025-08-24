@@ -14,6 +14,7 @@ public class KlockPreferences
 	public final long blinktime;
 	public final int halign;
 	public final int valign;
+	public final float padding;
 	public final float scale;
 
 	public KlockPreferences(Context context)
@@ -29,7 +30,8 @@ public class KlockPreferences
 		blinktime = parseLong(prefs.getString(res.getString(R.string.key_blink_time), ""));
 		halign = parseHAlign(res, prefs.getString(res.getString(R.string.key_halign), ""));
 		valign = parseVAlign(res, prefs.getString(res.getString(R.string.key_valign), ""));
-		scale = parseScale(prefs.getString(res.getString(R.string.key_scale), ""));
+		padding = parseFloat(prefs.getString(res.getString(R.string.key_padding), ""));
+		scale = parseFloat(prefs.getString(res.getString(R.string.key_scale), ""));
 	}
 
 	private static int parseColor(String value)
@@ -37,6 +39,12 @@ public class KlockPreferences
 		try { return Color.parseColor(value); }
 		catch (IllegalArgumentException ex) { return Color.WHITE; }
 		catch (StringIndexOutOfBoundsException ex) { return Color.WHITE; }
+	}
+
+	private static float parseFloat(String value)
+	{
+		try { return Float.parseFloat(value); }
+		catch (NumberFormatException ex) { return 0.0f; }
 	}
 
 	private static long parseLong(String value)
@@ -67,11 +75,5 @@ public class KlockPreferences
 			return 1;
 		else
 			return 0;
-	}
-
-	private static float parseScale(String value)
-	{
-		try { return Float.parseFloat(value) * 0.01f; }
-		catch (NumberFormatException ex) { return 0.0f; }
 	}
 }

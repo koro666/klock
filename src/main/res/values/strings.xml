@@ -9,6 +9,7 @@
 	<string name="key_blink_time">blink_time</string>
 	<string name="key_halign">halign</string>
 	<string name="key_valign">valign</string>
+	<string name="key_padding">padding</string>
 	<string name="key_scale">scale</string>
 
 	<string name="key_align_left">left</string>
@@ -38,8 +39,10 @@
 	<string name="halign_summary">Horizontal alignment of the text</string>
 	<string name="valign">Vertical Alignment</string>
 	<string name="valign_summary">Vertical alignment of the text</string>
-	<string name="scale">Text Scale</string>
-	<string name="scale_summary">Scale percentage of the text</string>
+	<string name="padding">Padding</string>
+	<string name="padding_summary">Padding around the edges, in points</string>
+	<string name="scale">Scale</string>
+	<string name="scale_summary">Scale ratio of the text</string>
 
 	<string name="align_left">Left</string>
 	<string name="align_right">Right</string>

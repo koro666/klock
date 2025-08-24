@@ -49,10 +49,16 @@
 			android:entryValues="@array/valign_keys"
 			android:defaultValue="@string/key_align_center" />
 		<EditTextPreference
+			android:title="@string/padding"
+			android:summary="@string/padding_summary"
+			android:key="@string/key_padding"
+			android:inputType="numberDecimal"
+			android:defaultValue="8" />
+		<EditTextPreference
 			android:title="@string/scale"
 			android:summary="@string/scale_summary"
 			android:key="@string/key_scale"
-			android:inputType="number"
-			android:defaultValue="100" />
+			android:inputType="numberDecimal"
+			android:defaultValue="1.0" />
 	</PreferenceCategory>
 </PreferenceScreen>

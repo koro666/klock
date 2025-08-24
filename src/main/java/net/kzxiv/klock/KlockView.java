@@ -109,6 +109,13 @@ public class KlockView extends View implements Runnable
 		if (m_preferences == null)
 			m_preferences = new KlockPreferences(getContext());
 
+		var padding = m_preferences.padding * getResources().getDisplayMetrics().density;
+		var uwidth = width - padding * 2.0f;
+		var uheight = height - padding * 2.0f;
+
+		if (uwidth <= 0.0f || uheight <= 0.0f)
+			return;
+
 		if (m_format == null)
 		{
 			var format = m_preferences.military ?
@@ -140,14 +147,14 @@ public class KlockView extends View implements Runnable
 			((timeMs / m_preferences.blinktime) & 1L) != 0L)
 			text = text.replace(':', ' ');
 
-		float size = height;
+		float size = uheight;
 		m_paint.setTextSize(size);
 
 		var theight = m_paint.descent() - m_paint.ascent();
 		var twidth = m_paint.measureText(text);
 
-		var hratio = theight > height ? height / theight : 1.0f;
-		var wratio = twidth > width ? width / twidth : 1.0f;
+		var hratio = theight > uheight ? uheight / theight : 1.0f;
+		var wratio = twidth > uwidth ? uwidth / twidth : 1.0f;
 		var ratio = Math.min(hratio, wratio) * m_preferences.scale;
 
 		if (ratio != 1.0f)
@@ -160,17 +167,17 @@ public class KlockView extends View implements Runnable
 
 		float x;
 		if (m_preferences.halign < 0)
-			x = 0.0f;
+			x = padding;
 		else if (m_preferences.halign > 0)
-			x = width - twidth;
+			x = width - padding - twidth;
 		else
 			x = (width - twidth) * 0.5f;
 
 		float y;
 		if (m_preferences.valign < 0)
-			y = 0.0f;
+			y = padding;
 		else if (m_preferences.valign > 0)
-			y = height - theight;
+			y = height - padding - theight;
 		else
 			y = (height - theight) * 0.5f;
 
