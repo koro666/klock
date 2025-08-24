@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+	<PreferenceCategory android:title="@string/appearance">
+		<EditTextPreference
+			android:title="@string/color"
+			android:key="@string/key_color"
+			android:defaultValue="#00FF00" />
+	</PreferenceCategory>
+	<PreferenceCategory android:title="@string/format">
+		<SwitchPreference
+			android:title="@string/military"
+			android:key="@string/key_military"
+			android:defaultValue="true" />
+		<SwitchPreference
+			android:title="@string/seconds"
+			android:key="@string/key_seconds"
+			android:defaultValue="true" />
+	</PreferenceCategory>
+	<PreferenceCategory android:title="@string/animation">
+		<SwitchPreference
+			android:title="@string/blink"
+			android:key="@string/key_blink"
+			android:defaultValue="false" />
+		<EditTextPreference
+			android:title="@string/blink_time"
+			android:key="@string/key_blink_time"
+			android:dependency="@string/key_blink"
+			android:inputType="number"
+			android:defaultValue="750" />
+	</PreferenceCategory>
+	<PreferenceCategory android:title="@string/advanced">
+		<ListPreference
+			android:title="@string/halign"
+			android:key="@string/key_halign"
+			android:entries="@array/halign_values"
+			android:entryValues="@array/halign_keys"
+			android:defaultValue="@string/key_align_center" />
+		<ListPreference
+			android:title="@string/valign"
+			android:key="@string/key_valign"
+			android:entries="@array/valign_values"
+			android:entryValues="@array/valign_keys"
+			android:defaultValue="@string/key_align_center" />
+		<EditTextPreference
+			android:title="@string/scale"
+			android:key="@string/key_scale"
+			android:inputType="number"
+			android:defaultValue="100" />
+	</PreferenceCategory>
+</PreferenceScreen>

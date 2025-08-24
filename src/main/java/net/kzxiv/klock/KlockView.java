@@ -22,6 +22,16 @@ public class KlockView extends View
 		m_paint = null;
 	}
 
+	public void startAnimation()
+	{
+		// TODO:
+	}
+
+	public void stopAnimation()
+	{
+		// TODO:
+	}
+
 	@Override
 	protected void onDraw(Canvas canvas)
 	{

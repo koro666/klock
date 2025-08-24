@@ -1,3 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="app_name">Klock</string>
+
+	<string name="key_color">color</string>
+	<string name="key_military">military</string>
+	<string name="key_seconds">seconds</string>
+	<string name="key_blink">blink</string>
+	<string name="key_blink_time">blink_time</string>
+	<string name="key_halign">halign</string>
+	<string name="key_valign">valign</string>
+	<string name="key_scale">scale</string>
+
+	<string name="key_align_left">left</string>
+	<string name="key_align_right">right</string>
+	<string name="key_align_top">top</string>
+	<string name="key_align_bottom">bottom</string>
+	<string name="key_align_center">center</string>
+
+	<string name="appearance">Appearance</string>
+	<string name="color">Color</string>
+
+	<string name="format">Format</string>
+	<string name="military">24-Hour</string>
+	<string name="seconds">Seconds</string>
+
+	<string name="animation">Animation</string>
+	<string name="blink">Blink</string>
+	<string name="blink_time">Blink Time</string>
+
+	<string name="advanced">Advanced</string>
+	<string name="halign">Horizontal Alignment</string>
+	<string name="valign">Vertical Alignment</string>
+	<string name="scale">Text Scale</string>
+
+	<string name="align_left">Left</string>
+	<string name="align_right">Right</string>
+	<string name="align_top">Top</string>
+	<string name="align_bottom">Bottom</string>
+	<string name="align_center">Center</string>
+
+	<string-array name="halign_keys">
+		<item>@string/key_align_left</item>
+		<item>@string/key_align_center</item>
+		<item>@string/key_align_right</item>
+	</string-array>
+
+	<string-array name="halign_values">
+		<item>@string/align_left</item>
+		<item>@string/align_center</item>
+		<item>@string/align_right</item>
+	</string-array>
+
+	<string-array name="valign_keys">
+		<item>@string/key_align_top</item>
+		<item>@string/key_align_center</item>
+		<item>@string/key_align_bottom</item>
+	</string-array>
+
+	<string-array name="valign_values">
+		<item>@string/align_top</item>
+		<item>@string/align_center</item>
+		<item>@string/align_bottom</item>
+	</string-array>
 </resources>

@@ -11,10 +11,21 @@
 			android:name=".KlockActivity"
 			android:exported="true"
 			android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
-			android:configChanges="orientation">
+			android:configChanges="orientation|keyboard">
 
 			<intent-filter>
 				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.DEFAULT" />
+				<category android:name="android.intent.category.LAUNCHER" />
+				<category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+			</intent-filter>
+		</activity>
+
+		<activity
+			android:name=".ConfigurationActivity"
+			android:exported="true"
+			android:configChanges="orientation|keyboard">
+			<intent-filter>
 				<category android:name="android.intent.category.DEFAULT" />
 				<category android:name="android.intent.category.LAUNCHER" />
 				<category android:name="android.intent.category.LEANBACK_LAUNCHER" />
@@ -30,6 +41,10 @@
 				<action android:name="android.service.dreams.DreamService" />
 				<category android:name="android.intent.category.DEFAULT" />
 			</intent-filter>
+
+			<meta-data
+				android:name="android.service.dream"
+				android:resource="@xml/dream" />
 		</service>
 	</application>
 </manifest>
