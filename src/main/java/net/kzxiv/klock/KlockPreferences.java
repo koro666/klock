@@ -36,6 +36,7 @@ public class KlockPreferences
 	{
 		try { return Color.parseColor(value); }
 		catch (IllegalArgumentException ex) { return Color.WHITE; }
+		catch (StringIndexOutOfBoundsException ex) { return Color.WHITE; }
 	}
 
 	private static long parseLong(String value)

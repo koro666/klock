@@ -57,6 +57,7 @@ public class KlockView extends View implements Runnable
 			m_preferences = new KlockPreferences(getContext());
 
 		var delay = getAnimationDelay(Calendar.getInstance().getTimeInMillis());
+		//Log.d(TAG, String.format("First update in %dms.", delay));
 
 		m_queued = true;
 		handler.postDelayed(this, delay);
@@ -72,14 +73,26 @@ public class KlockView extends View implements Runnable
 		if (!m_queued)
 			return;
 
-		getHandler().removeCallbacks(this);
+		var handler = getHandler();
+		if (handler != null)
+			handler.removeCallbacks(this);
+
 		m_queued = false;
 	}
 
 	private long getAnimationDelay(long time)
 	{
-		// TODO:
-		return 100;
+		var delay0 = getAnimationDelay(time, m_preferences.seconds ? 1000L : 60000L);
+		if (!m_preferences.blink)
+			return delay0;
+
+		var delay1 = getAnimationDelay(time, m_preferences.blinktime);
+		return Math.min(delay0, delay1);
+	}
+
+	private static long getAnimationDelay(long time, long tick)
+	{
+		return tick - (time % tick);
 	}
 
 	@Override
@@ -127,15 +140,44 @@ public class KlockView extends View implements Runnable
 			((timeMs / m_preferences.blinktime) & 1L) != 0L)
 			text = text.replace(':', ' ');
 
-		m_paint.setTextSize(height);
-		m_paint.setTextScaleX(1.0f);
+		float size = height;
+		m_paint.setTextSize(size);
 
-		var measure = m_paint.measureText(text);
-		if (measure > width)
-			m_paint.setTextScaleX(width / measure);
+		var theight = m_paint.descent() - m_paint.ascent();
+		var twidth = m_paint.measureText(text);
+
+		var hratio = theight > height ? height / theight : 1.0f;
+		var wratio = twidth > width ? width / twidth : 1.0f;
+		var ratio = Math.min(hratio, wratio) * m_preferences.scale;
+
+		if (ratio != 1.0f)
+		{
+			size *= ratio;
+			m_paint.setTextSize(size);
+			theight = m_paint.descent() - m_paint.ascent();
+			twidth = m_paint.measureText(text);
+		}
+
+		float x;
+		if (m_preferences.halign < 0)
+			x = 0.0f;
+		else if (m_preferences.halign > 0)
+			x = width - twidth;
+		else
+			x = (width - twidth) * 0.5f;
+
+		float y;
+		if (m_preferences.valign < 0)
+			y = 0.0f;
+		else if (m_preferences.valign > 0)
+			y = height - theight;
+		else
+			y = (height - theight) * 0.5f;
+
+		y -= m_paint.ascent();
 
 		canvas.drawColor(Color.BLACK);
-		canvas.drawText(text, 0, height, m_paint);
+		canvas.drawText(text, x, y, m_paint);
 
 		if (m_animated <= 0 || m_queued)
 			return;
@@ -145,6 +187,7 @@ public class KlockView extends View implements Runnable
 			return;
 
 		var delay = getAnimationDelay(timeMs);
+		//Log.d(TAG, String.format("Next update in %dms.", delay));
 
 		m_queued = true;
 		handler.postDelayed(this, delay);
