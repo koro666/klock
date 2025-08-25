@@ -42,6 +42,31 @@ public class KlockActivity extends Activity implements View.OnLongClickListener
 	}
 
 	@Override
+	public boolean onKeyDown(int keyCode, KeyEvent event)
+	{
+		if (keyCode == KeyEvent.KEYCODE_DPAD_CENTER)
+		{
+			event.startTracking();
+			return true;
+		}
+
+		return super.onKeyDown(keyCode, event);
+	}
+
+	@Override
+	public boolean onKeyLongPress(int keyCode, KeyEvent event)
+	{
+		if (keyCode == KeyEvent.KEYCODE_DPAD_CENTER)
+		{
+			var intent = new Intent(this, ConfigurationActivity.class);
+			startActivity(intent);
+			return true;
+		}
+
+		return super.onKeyLongPress(keyCode, event);
+	}
+
+	@Override
 	public boolean onLongClick(View v)
 	{
 		var intent = new Intent(this, ConfigurationActivity.class);
